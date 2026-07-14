@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>復健機器人中心｜參訪申請暨需求調查表</title>
+<style>
+  :root{
+    --teal-900:#0f3d3a;
+    --teal-700:#1c5c56;
+    --teal-500:#2d7a6e;
+    --teal-100:#dcece7;
+    --cream:#faf6ee;
+    --cream-2:#f1ead9;
+    --ink:#1f2a28;
+    --muted:#5b6c67;
+    --line:#d8cdb8;
+    --danger:#b5482c;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;
+    line-height:1.6;
+  }
+  header{
+    background:linear-gradient(135deg,var(--teal-900),var(--teal-500));
+    color:var(--cream);
+    padding:36px 20px 44px;
+    text-align:center;
+  }
+  header h1{
+    margin:0 0 6px;
+    font-size:1.5rem;
+    letter-spacing:.5px;
+  }
+  header p{
+    margin:0;
+    font-size:.95rem;
+    opacity:.9;
+  }
+  .wrap{
+    max-width:760px;
+    margin:-24px auto 60px;
+    padding:0 16px;
+  }
+  .notice{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    margin-bottom:24px;
+    font-size:.88rem;
+    color:var(--muted);
+  }
+  .notice p{margin:0 0 8px;}
+  .notice p:last-child{margin-bottom:0;}
+  form{
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 8px 28px rgba(15,61,58,.08);
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  fieldset{
+    border:none;
+    margin:0;
+    padding:28px 26px;
+    border-bottom:1px solid var(--line);
+  }
+  fieldset:last-of-type{border-bottom:none;}
+  legend{
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--teal-900);
+    padding:0 4px 14px 0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  legend::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--teal-500);
+    display:inline-block;
+  }
+  .field{margin-bottom:18px;}
+  .field:last-child{margin-bottom:0;}
+  label.q{
+    display:block;
+    font-weight:600;
+    margin-bottom:8px;
+    font-size:.94rem;
+    color:var(--ink);
+  }
+  label.q .req{color:var(--danger); margin-left:3px; font-weight:700;}
+  label.q .hint{
+    display:block;
+    font-weight:400;
+    color:var(--muted);
+    font-size:.8rem;
+    margin-top:2px;
+  }
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    font-size:.92rem;
+    font-family:inherit;
+    background:#fffefb;
+    color:var(--ink);
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:2px solid var(--teal-500);
+    outline-offset:1px;
+    border-color:var(--teal-500);
+  }
+  textarea{resize:vertical;min-height:90px;}
+  .grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  @media (max-width:560px){ .grid2{grid-template-columns:1fr;} }
+  .options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 18px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:.9rem;
+    background:var(--teal-100);
+    padding:7px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .opt input{accent-color:var(--teal-700);}
+  .opt.has-text{background:transparent; border:1px dashed var(--line); border-radius:8px; padding:8px 10px; display:block; width:100%;}
+  .opt.has-text > label{display:flex; align-items:center; gap:6px; margin-bottom:6px;}
+  .opt.has-text input[type=text]{margin-top:0;}
+  .inline-sub{
+    margin-top:8px;
+    padding-left:4px;
+  }
+  .rule{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:10px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:.88rem;
+  }
+  .rule:last-child{border-bottom:none;}
+  .rule input{margin-top:3px; accent-color:var(--teal-700); flex-shrink:0;}
+  .submit-row{
+    padding:26px;
+    background:var(--cream-2);
+    text-align:center;
+  }
+  button{
+    background:var(--teal-700);
+    color:#fff;
+    border:none;
+    padding:14px 42px;
+    font-size:1rem;
+    font-weight:700;
+    border-radius:30px;
+    cursor:pointer;
+    letter-spacing:1px;
+    transition:background .15s ease, transform .1s ease;
+    font-family:inherit;
+  }
+  button:hover{background:var(--teal-900);}
+  button:active{transform:scale(.98);}
+  button:disabled{background:#a9b6b2; cursor:not-allowed;}
+  .status{
+    margin-top:14px;
+    font-size:.9rem;
+  }
+  .status.ok{color:var(--teal-700); font-weight:700;}
+  .status.err{color:var(--danger); font-weight:700;}
+  .success-panel{
+    display:none;
+    max-width:760px;
+    margin:40px auto;
+    padding:36px 30px;
+    background:#fff;
+    border-radius:14px;
+    border:1px solid var(--line);
+    text-align:center;
+    box-shadow:0 8px 28px rgba(15,61,58,.08);
+  }
+  .success-panel h2{color:var(--teal-900); margin-top:0;}
+  .success-panel p{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>臺北醫學大學附設醫院復健醫學部復健機器人中心</h1>
+  <p>參訪申請暨需求調查表</p>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <p>感謝您申請參訪本院復健機器人中心。為妥善評估參訪目的、內容及相關人力與場地安排，請於預計參訪日三至四週前完成本表。</p>
+    <p>本中心將依臨床業務、場地使用情形、參訪內容及接待量能進行審核；填寫本表並不代表參訪申請已獲確認，實際日期、流程及相關費用，將於審核後另行通知。</p>
+    <p>為維護病人隱私及臨床作業，參訪期間請遵守本院感染管制、攝影、保密及現場人員引導等相關規範。</p>
+  </div>
+
+  <form id="visitForm">
+
+    <!-- 一、申請單位及聯絡資料 -->
+    <fieldset>
+      <legend>一、申請單位及聯絡資料</legend>
+
+      <div class="field">
+        <label class="q" for="orgName">申請單位／機構名稱<span class="req">＊</span></label>
+        <input type="text" id="orgName" name="orgName" required>
+      </div>
+
+      <div class="field">
+        <label class="q" for="orgType">單位性質<span class="req">＊</span></label>
+        <select id="orgType" name="orgType" required>
+          <option value="">請選擇</option>
+          <option value="醫療機構">醫療機構</option>
+          <option value="學校或學術機構">學校或學術機構</option>
+          <option value="政府機關">政府機關</option>
+          <option value="專業學協會">專業學協會</option>
+          <option value="醫療器材或產業單位">醫療器材或產業單位</option>
+          <option value="公益團體">公益團體</option>
+          <option value="個人申請">個人申請</option>
+          <option value="其他">其他</option>
+        </select>
+        <div class="inline-sub" id="orgTypeOtherWrap" style="display:none;">
+          <input type="text" name="orgTypeOther" placeholder="請說明其他單位性質">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="q" for="applicantName">申請人姓名及職稱<span class="req">＊</span></label>
+          <input type="text" id="applicantName" name="applicantName" required>
+        </div>
+        <div class="field">
+          <label class="q" for="phone">聯絡電話<span class="req">＊</span></label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q" for="applicantEmail">電子郵件<span class="req">＊</span></label>
+        <input type="email" id="applicantEmail" name="applicantEmail" required>
+      </div>
+
+      <div class="field">
+        <label class="q" for="contactWindow">本院聯繫或引介窗口<span class="hint">如無可填「無」</span></label>
+        <input type="text" id="contactWindow" name="contactWindow" placeholder="無">
+      </div>
+
+      <div class="field">
+        <label class="q">是否曾參訪本中心</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="visitedBefore" value="是" onclick="toggle('visitedDateWrap',true)"> 是</label>
+          <label class="opt"><input type="radio" name="visitedBefore" value="否" checked onclick="toggle('visitedDateWrap',false)"> 否</label>
+        </div>
+        <div class="inline-sub" id="visitedDateWrap" style="display:none;">
+          <input type="text" name="visitedDate" placeholder="請填寫約略參訪日期">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 二、參訪時間及人數 -->
+    <fieldset>
+      <legend>二、參訪時間及人數</legend>
+
+      <div class="field">
+        <label class="q">希望參訪日期<span class="hint">建議請填寫兩至三個可行日期</span></label>
+        <div class="grid2">
+          <div>
+            <label class="q" style="font-weight:400;font-size:.85rem;">第一順位</label>
+            <input type="date" name="date1">
+          </div>
+          <div>
+            <label class="q" style="font-weight:400;font-size:.85rem;">第二順位</label>
+            <input type="date" name="date2">
+          </div>
+        </div>
+        <div style="margin-top:14px;max-width:calc(50% - 7px);">
+          <label class="q" style="font-weight:400;font-size:.85rem;">第三順位</label>
+          <input type="date" name="date3">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">希望參訪時段</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="timeSlot" value="上午"> 上午</label>
+          <label class="opt"><input type="radio" name="timeSlot" value="下午"> 下午</label>
+          <label class="opt"><input type="radio" name="timeSlot" value="可配合中心安排" checked> 可配合中心安排</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">預計參訪時間</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="duration" value="30分鐘" onclick="toggle('durationOtherWrap',false)"> 30分鐘</label>
+          <label class="opt"><input type="radio" name="duration" value="60分鐘" onclick="toggle('durationOtherWrap',false)"> 60分鐘</label>
+          <label class="opt"><input type="radio" name="duration" value="其他" onclick="toggle('durationOtherWrap',true)"> 其他</label>
+        </div>
+        <div class="inline-sub" id="durationOtherWrap" style="display:none;">
+          <input type="text" name="durationOther" placeholder="請說明預計參訪時間">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q" for="visitorCount">預計參訪人數<span class="req">＊</span></label>
+        <input type="number" id="visitorCount" name="visitorCount" min="1" required>
+      </div>
+
+      <div class="field">
+        <label class="q">參訪者主要身分<span class="hint">可複選</span></label>
+        <div class="options" id="visitorRoles">
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="醫師"> 醫師</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="物理治療師"> 物理治療師</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="職能治療師"> 職能治療師</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="語言治療師"> 語言治療師</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="護理人員"> 護理人員</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="醫療行政或管理人員"> 醫療行政或管理人員</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="教師或研究人員"> 教師或研究人員</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="學生"> 學生</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="廠商或產業代表"> 廠商或產業代表</label>
+          <label class="opt"><input type="checkbox" name="visitorRoles[]" value="一般民眾"> 一般民眾</label>
+        </div>
+        <div class="inline-sub">
+          <input type="text" name="visitorRolesOther" placeholder="其他身分（選填）">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">是否包含外籍人士</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="hasForeigners" value="否" checked onclick="toggle('foreignerWrap',false)"> 否</label>
+          <label class="opt"><input type="radio" name="hasForeigners" value="是" onclick="toggle('foreignerWrap',true)"> 是</label>
+        </div>
+        <div class="inline-sub" id="foreignerWrap" style="display:none;">
+          <input type="text" name="foreignerDetail" placeholder="請填寫國籍及人數">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">講解語言需求</label>
+        <div class="options">
+          <label class="opt"><input type="checkbox" name="language[]" value="中文"> 中文</label>
+          <label class="opt"><input type="checkbox" name="language[]" value="英文"> 英文</label>
+          <label class="opt"><input type="checkbox" name="language[]" value="申請單位自備翻譯"> 申請單位自備翻譯</label>
+        </div>
+        <div class="inline-sub">
+          <input type="text" name="languageOther" placeholder="其他語言需求（選填）">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 三、參訪目的與預期成果 -->
+    <fieldset>
+      <legend>三、參訪目的與預期成果</legend>
+
+      <div class="field">
+        <label class="q">本次參訪主要目的<span class="req">＊</span><span class="hint">可複選</span></label>
+        <div class="options" id="purposeGroup">
+          <label class="opt"><input type="checkbox" name="purpose[]" value="瞭解復健機器人中心建置與營運模式"> 瞭解復健機器人中心建置與營運模式</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="瞭解臨床服務流程"> 瞭解臨床服務流程</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="瞭解復健機器人之適應症及治療模式"> 瞭解復健機器人之適應症及治療模式</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="瞭解兒童復健機器人應用"> 瞭解兒童復健機器人應用</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="瞭解成人神經復健應用"> 瞭解成人神經復健應用</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="瞭解治療成效評估方式"> 瞭解治療成效評估方式</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="瞭解設備採購、空間及人力規劃"> 瞭解設備採購、空間及人力規劃</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="尋求臨床或研究合作"> 尋求臨床或研究合作</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="教學或人才培訓"> 教學或人才培訓</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="媒體採訪或宣傳"> 媒體採訪或宣傳</label>
+          <label class="opt"><input type="checkbox" name="purpose[]" value="商業交流或設備推廣"> 商業交流或設備推廣</label>
+        </div>
+        <div class="inline-sub">
+          <input type="text" name="purposeOther" placeholder="其他目的（選填）">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q" for="purposeDetail">請具體說明參訪緣由及希望瞭解的問題<span class="req">＊</span><span class="hint">建議至少100字</span></label>
+        <textarea id="purposeDetail" name="purposeDetail" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="q">參訪後預計之應用或成果<span class="req">＊</span></label>
+        <div class="options" id="outcomeGroup">
+          <label class="opt"><input type="checkbox" name="outcome[]" value="作為機構建置或採購評估"> 作為機構建置或採購評估</label>
+          <label class="opt"><input type="checkbox" name="outcome[]" value="作為臨床服務規劃參考"> 作為臨床服務規劃參考</label>
+          <label class="opt"><input type="checkbox" name="outcome[]" value="作為研究或教學交流"> 作為研究或教學交流</label>
+          <label class="opt"><input type="checkbox" name="outcome[]" value="撰寫參訪報告"> 撰寫參訪報告</label>
+          <label class="opt"><input type="checkbox" name="outcome[]" value="新聞、網站或社群報導"> 新聞、網站或社群報導</label>
+          <label class="opt"><input type="checkbox" name="outcome[]" value="尋求後續合作"> 尋求後續合作</label>
+        </div>
+        <div class="inline-sub">
+          <input type="text" name="outcomeOther" placeholder="其他成果（選填）">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">是否預計與本院建立後續合作</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="futureCollab" value="否，單次參訪" checked> 否，單次參訪</label>
+          <label class="opt"><input type="radio" name="futureCollab" value="是，臨床合作"> 是，臨床合作</label>
+          <label class="opt"><input type="radio" name="futureCollab" value="是，研究合作"> 是，研究合作</label>
+          <label class="opt"><input type="radio" name="futureCollab" value="是，教學或人才培訓合作"> 是，教學或人才培訓合作</label>
+          <label class="opt"><input type="radio" name="futureCollab" value="是，產學合作"> 是，產學合作</label>
+          <label class="opt"><input type="radio" name="futureCollab" value="尚未確定"> 尚未確定</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 四、希望參訪內容 -->
+    <fieldset>
+      <legend>四、希望參訪內容</legend>
+
+      <div class="field">
+        <label class="q">1. 請依需求勾選，實際內容由中心評估安排</label>
+        <div class="options">
+          <label class="opt"><input type="checkbox" name="content[]" value="中心整體建置及發展歷程"> 中心整體建置及發展歷程</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="復健機器人臨床服務流程"> 復健機器人臨床服務流程</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="下肢復健機器人介紹"> 下肢復健機器人介紹</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="上肢復健機器人介紹"> 上肢復健機器人介紹</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="兒童復健機器人治療特色"> 兒童復健機器人治療特色</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="成人神經復健應用"> 成人神經復健應用</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="病人篩選及治療評估方式"> 病人篩選及治療評估方式</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="治療成效及品質指標"> 治療成效及品質指標</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="設備維護、場地與安全管理"> 設備維護、場地與安全管理</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="收費、營運及管理模式"> 收費、營運及管理模式</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="教學、研究及國際合作經驗"> 教學、研究及國際合作經驗</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="實際設備操作展示"> 實際設備操作展示</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="病例或治療影片分享"> 病例或治療影片分享</label>
+          <label class="opt"><input type="checkbox" name="content[]" value="座談與問題交流"> 座談與問題交流</label>
+        </div>
+        <div class="inline-sub">
+          <input type="text" name="contentOther" placeholder="其他內容（選填）">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">2. 是否指定希望由特定職類或層級人員說明</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="presenterLevel" value="不指定，由中心安排" checked> 不指定，由中心安排</label>
+          <label class="opt"><input type="radio" name="presenterLevel" value="醫師"> 醫師</label>
+          <label class="opt"><input type="radio" name="presenterLevel" value="治療師"> 治療師</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">3. 是否需要準備正式簡報<span class="hint">此題可區分一般導覽與需要另外空出講師時間的專業參訪</span></label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="needPresentation" value="不需要，以現場導覽為主" checked> 不需要，以現場導覽為主</label>
+          <label class="opt"><input type="radio" name="needPresentation" value="需要簡要介紹"> 需要簡要介紹</label>
+          <label class="opt"><input type="radio" name="needPresentation" value="需要專題簡報及座談"> 需要專題簡報及座談</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 五、費用及配合事項 -->
+    <fieldset>
+      <legend>五、費用及配合事項</legend>
+      <div class="notice" style="margin-bottom:16px;">
+        本中心之參訪接待涉及臨床場域調整、設備整備、專業人員導覽及行政作業。依參訪性質、時間、人數、講解內容及人力需求，必要時將酌收參訪、場地、設備展示或專業講解等相關費用，實際金額由本院審核後另行通知。
+      </div>
+      <div class="field">
+        <label class="q">如本次參訪依規定需支付相關費用，申請單位是否可配合？</label>
+        <div class="options">
+          <label class="opt"><input type="radio" name="feeAgreement" value="可以，請提供費用及付款程序" checked> 可以，請提供費用及付款程序</label>
+          <label class="opt"><input type="radio" name="feeAgreement" value="原則上可以，需先行簽核"> 原則上可以，需先行簽核</label>
+          <label class="opt"><input type="radio" name="feeAgreement" value="無法支付，請中心評估是否仍可安排"> 無法支付，請中心評估是否仍可安排</label>
+          <label class="opt"><input type="radio" name="feeAgreement" value="政府機關、公務或正式合作計畫"> 政府機關、公務或正式合作計畫</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 六、參訪規範確認 -->
+    <fieldset>
+      <legend>六、參訪規範確認<span class="req">＊</span></legend>
+      <p style="font-size:.88rem;color:var(--muted);margin-top:-6px;">必須逐項勾選：本人已瞭解並同意下列事項：</p>
+
+      <div class="rule"><input type="checkbox" name="rule1" required><span>一、提交本申請表不代表參訪已獲同意，應以本院正式回覆為準。</span></div>
+      <div class="rule"><input type="checkbox" name="rule2" required><span>二、參訪日期及內容須配合本中心臨床服務、病人治療及場地使用情形調整。</span></div>
+      <div class="rule"><input type="checkbox" name="rule3" required><span>三、未經本院及當事人同意，不得拍攝、錄音、錄影或蒐集任何可辨識病人、家屬及工作人員之資料。</span></div>
+      <div class="rule"><input type="checkbox" name="rule4" required><span>四、參訪期間不得干擾臨床治療、操作設備或進入未經開放之區域。</span></div>
+      <div class="rule"><input type="checkbox" name="rule5" required><span>五、參訪所取得之簡報、照片、影片及相關資料，未經授權不得轉載、公開、作為商業用途或提供第三人使用。</span></div>
+      <div class="rule"><input type="checkbox" name="rule6" required><span>六、如需媒體報導、公開發布或使用本院名稱及識別標誌，應事前取得本院同意。</span></div>
+      <div class="rule"><input type="checkbox" name="rule7" required><span>七、本中心得依參訪性質及實際需求，酌收相關行政、場地、設備展示或專業講解費用。</span></div>
+      <div class="rule"><input type="checkbox" name="rule8" required><span>八、如遇臨床緊急事件、感染管制或其他不可抗力因素，本中心得調整、延期或取消參訪。</span></div>
+    </fieldset>
+
+    <div class="submit-row">
+      <button type="submit" id="submitBtn">送出申請</button>
+      <div class="status" id="statusMsg"></div>
+    </div>
+  </form>
+
+  <div class="success-panel" id="successPanel">
+    <h2>申請已送出</h2>
+    <p>感謝您完成參訪申請暨需求調查表。我們已收到您的申請，將由本中心審核後另行通知確認之參訪日期、流程及相關費用。確認信已寄至您填寫的電子郵件信箱，請留意收件匣（含垃圾郵件匣）。</p>
+  </div>
+</div>
+
+<script>
+// ====== 請將下方網址替換為部署後的 Google Apps Script 網頁應用程式 URL ======
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXEaqibr4DKnTSof_MoKWf2RTukRJXvRsPb-fdnikLYD-Ex8c5xkamKwPUX2YP_UXheA/exec";
+
+function toggle(id, show){
+  document.getElementById(id).style.display = show ? "block" : "none";
+}
+
+document.getElementById("orgType").addEventListener("change", function(){
+  toggle("orgTypeOtherWrap", this.value === "其他");
+});
+
+const form = document.getElementById("visitForm");
+const statusMsg = document.getElementById("statusMsg");
+const submitBtn = document.getElementById("submitBtn");
+
+function checkedValues(name){
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(i => i.value);
+}
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  statusMsg.textContent = "";
+  statusMsg.className = "status";
+
+  // 群組必填驗證：主要目的、預期成果 至少勾選一項
+  if(checkedValues("purpose[]").length === 0){
+    statusMsg.textContent = "請至少勾選一項「本次參訪主要目的」。";
+    statusMsg.className = "status err";
+    document.getElementById("purposeGroup").scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  if(checkedValues("outcome[]").length === 0){
+    statusMsg.textContent = "請至少勾選一項「參訪後預計之應用或成果」。";
+    statusMsg.className = "status err";
+    document.getElementById("outcomeGroup").scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+
+  if(!form.checkValidity()){
+    form.reportValidity();
+    return;
+  }
+
+  const fd = new FormData(form);
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "送出中...";
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: fd
+  })
+  .then(() => {
+    form.style.display = "none";
+    document.getElementById("successPanel").style.display = "block";
+    document.getElementById("successPanel").scrollIntoView({behavior:"smooth"});
+  })
+  .catch((err) => {
+    statusMsg.textContent = "送出失敗，請檢查網路連線後再試一次，或直接聯絡本中心。";
+    statusMsg.className = "status err";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "送出申請";
+  });
+});
+</script>
+
+</body>
+</html>
